@@ -1,0 +1,59 @@
+@font-face{font-family:Baloo;src:url(baloo2.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#4a2c2a;--wall:#9fd8cf;--grout:#b6e3dc;--cream:#fffaf0;--red:#e8503a;--sun:#ffd05a;--leaf:#3f9a55;--wood:#e0a868}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{font-family:Baloo,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;color:var(--ink);display:flex;flex-direction:column;height:100dvh;overflow:hidden;
+ user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;
+ background:linear-gradient(transparent 72%,#c98a4b 72%,#c98a4b 73.5%,var(--wood) 73.5%),
+ linear-gradient(var(--grout) 4px,transparent 4px) 0 0/72px 72px,linear-gradient(90deg,var(--grout) 4px,transparent 4px) 0 0/72px 72px,var(--wall)}
+button{font:inherit;color:inherit;cursor:pointer;border:4px solid var(--ink);background:var(--cream);border-radius:26px;padding:0}
+#stage:focus{outline:none}
+button:focus-visible,#stage:focus-visible{outline:6px solid #2b62c9;outline-offset:3px}
+header{display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 14px 6px}
+h1{flex:1;margin:0;text-align:center;font-size:clamp(1.45rem,5.2vmin,2.6rem);line-height:1.1;text-wrap:balance}
+.round{width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center}
+.round svg{width:36px;height:36px}
+main{flex:1;min-height:0;display:flex;padding:6px 14px max(14px,env(safe-area-inset-bottom));gap:14px}
+.menu{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;max-width:760px;margin:auto;height:100%;max-height:800px}
+.card{position:relative;display:flex;flex-direction:column;min-height:0;align-items:center;justify-content:center;padding:8px;font-size:clamp(1.3rem,4.4vmin,2.1rem);line-height:1.1;box-shadow:0 7px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.card:active{transform:translateY(6px);box-shadow:0 1px 0 var(--ink)}
+.card svg.pic{flex:1;min-height:0;width:100%}
+.card .star{position:absolute;top:6px;right:6px;width:50px}
+.play{flex-direction:column}
+.stagewrap{flex:1;min-height:0;min-width:0;display:flex}
+#stage{width:100%;height:100%;touch-action:none;cursor:pointer;border-radius:30px;overflow:visible}
+.shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-content:center}
+.shelf:empty{display:none}
+.item{width:clamp(88px,27vw,122px);height:clamp(88px,15vh,122px);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.05rem;line-height:1;padding:4px;touch-action:none;box-shadow:0 5px 0 var(--ink)}
+.item svg{flex:1;min-height:0;width:100%;pointer-events:none}
+.item.used{opacity:.3;pointer-events:none;box-shadow:none}
+.go{background:var(--leaf);color:#fff}
+.big{width:auto;height:auto;padding:14px 28px;font-size:1.6rem;min-height:84px;box-shadow:0 6px 0 var(--ink);background:var(--sun)}
+.ghost{position:fixed;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;z-index:9;left:0;top:0}
+@media (min-aspect-ratio:1/1){
+ .play{flex-direction:row}
+ .play .shelf{width:min(34vw,280px);align-content:center}
+ .item{width:clamp(78px,15vw,126px);height:clamp(66px,20vh,122px)}
+ .menu{max-width:1100px}
+}
+@media (min-aspect-ratio:8/5){.menu{grid-template-columns:repeat(4,1fr);grid-template-rows:minmax(0,380px);align-content:center}}
+@media (max-height:480px){.round{width:50px;height:50px}header{padding-top:6px}body{background-size:auto,48px 48px,48px 48px}}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) scale(1.06)}75%{transform:rotate(6deg) scale(1.06)}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes bub{0%{transform:scale(0);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(1.25);opacity:0}}
+@keyframes fall{0%{transform:translateY(-60px) rotate(0)}100%{transform:translateY(480px) rotate(500deg)}}
+@keyframes glow{50%{opacity:.55}}
+@keyframes chew{50%{transform:scaleY(.35)}}
+@keyframes hop{50%{transform:translateY(-16px)}}
+#stage *{transform-box:fill-box;transform-origin:center}
+#stage .raw,#stage .raw *{transform-box:view-box;transform-origin:0 0}
+.hint{animation:wig .6s 3}
+#stage .pop{animation:pop .35s}
+#stage .bub{animation:bub 1.3s infinite}
+#stage .fall{animation:fall 2.6s linear infinite}
+#stage .glow{animation:glow .8s infinite}
+#stage .chew{animation:chew .3s 4}
+#stage .hop{animation:hop .7s infinite}
+#stage .tapme{animation:wig 1.2s infinite}
+@media (prefers-reduced-motion:reduce){*,#stage *{animation:none!important}}
